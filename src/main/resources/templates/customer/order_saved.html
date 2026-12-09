@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="<http://www.thymeleaf.org>">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>注文保存結果 | My Café Online</title>
+    <link rel="stylesheet" th:href="@{/css/cafe.css}" href="/css/cafe.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <h1>My Café Online</h1>
+    </header>
+    <main class="container">
+        <section class="order-page-header">
+            <h2>注文データを保存しました</h2>
+            <p>PostgreSQLへの登録が完了しました。/p>
+        </section>
+
+        <!-- 注文情報 -->
+        <section class="order-confirm-section">
+            <h3>登録された注文</h3>
+            <dl class="order-customer-details">
+                <dt>注文ID</dt>
+                <dd th:text="${order.id}">1</dd>
+
+                <dt>氏名</dt>
+                <dd th:text="${order.customerName}">山田太郎</dd>
+
+                <dt>メールアドレス</dt>
+                <dd th:text="${order.email}">taro@example.com</dd>
+
+                <dt>電話番号</dt>
+                <dd th:text="${order.phoneNumber}">09012345678</dd>
+
+                <dt>注文状態</dt>
+                <dd th:text="${order.status}">PLACED</dd>
+
+                <dt>注文日時</dt>
+                <dd th:text="${#temporals.format(order.createdAt,'yyyy/MM/dd HH:mm:ss')}">2026/10/31 10:00:00</dd>
+            </dl>
+        </section>
+
+        <!-- 保存済み注文明細 -->
+        <section class="order-confirm-section">
+            <h3>保存された注文明細</h3>
+            <div class="table-scroll">
+                <table class="order-summary-table">
+                    <thead>
+                        <tr>
+                            <th>商品名</th>
+                            <th>単価</th>
+                            <th>数量</th>
+                            <th>小計</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="item : ${orderItems}">
+                            <td th:text="${item.productName}">商品名</td>
+                            <td>
+                                <span th:text="${#numbers.formatDecimal(
+                                        item.unitPrice, 1, 'COMMA', 0, 'POINT')}">350</span>円
+                            </td>
+
+                            <td th:text="${item.quantity}">1</td>
+                            <td>
+                                <span th:text="${#numbers.formatDecimal(
+                                        item.subtotal, 1, 'COMMA', 0, 'POINT')}">350</span>円
+
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 保存済み合計金額 -->
+        <section class="order-confirm-total">
+            <p class="order-summary-total">注文合計金額：
+                <strong th:text="${#numbers.formatDecimal(order.orderTotal, 1, 'COMMA', 0, 'POINT')}">0</strong>円
+            </p>
+        </section>
+
+        <!-- 8.12への案内 -->
+        <section class="order-confirm-notice">
+
+            <h3>8.11の確認事項</h3>
+
+            <p>注文と注文明細はPostgreSQLへ保存されています。</p>
+
+            <p>本節では、学習のためカートを保持しています。</p>
+
+            <p>注文成功後のカート初期化と本格的な注文完了画面は8.12で実装します。</p>
+        </section>
+
+        <div class="order-page-links">
+            <a th:href="@{/customer/cart}" class="primary-button">カートを確認する</a>
+            <a th:href="@{/customer/dashboard}" class="primary-button">マイページへ戻る</a>
+        </div>
+    </main>
+</body>
+
+</html>

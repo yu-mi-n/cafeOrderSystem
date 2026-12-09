@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ja"
+      xmlns:th="<http://www.thymeleaf.org>">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>商品詳細 | My Café Online</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/cafe.css}"
+          href="/css/cafe.css">
+
+</head>
+
+<body>
+
+    <!-- ヘッダー -->
+
+    <header class="site-header">
+
+        <h1>My Café Online</h1>
+
+    </header>
+
+    <!-- メインコンテンツ -->
+
+    <main class="container">
+
+        <section class="product-detail-header">
+
+            <h2>商品詳細</h2>
+
+            <p>
+                商品情報をご確認ください。
+            </p>
+
+        </section>
+
+        <!-- 商品詳細カード -->
+
+        <article class="product-detail-card">
+        
+            <img
+			    class="cafe-product-image cafe-product-image-detail"
+			    th:if="${product.imagePath != null}"
+			    th:src="@{${product.imagePath}}"
+			    th:alt="${product.name}">
+
+            <!-- カテゴリ -->
+
+            <div class="product-detail-category">
+
+                <span
+                    th:if="${product.category.name() == 'DRINK'}">
+
+                    ドリンク
+
+                </span>
+
+                <span
+                    th:if="${product.category.name() == 'FOOD'}">
+
+                    フード
+
+                </span>
+
+            </div>
+
+            <!-- 商品名 -->
+
+            <h3 th:text="${product.name}">
+                商品名
+            </h3>
+
+            <!-- 商品説明 -->
+
+            <p
+                class="product-detail-description"
+                th:text="${product.description}">
+
+                商品説明
+
+            </p>
+
+            <!-- 商品価格 -->
+
+            <p class="product-detail-price">
+
+                <strong th:text="${#numbers.formatDecimal(
+                        product.price, 1, 'COMMA', 0, 'POINT')}">
+
+                    350
+
+                </strong>
+
+                円
+
+            </p>
+
+            <!-- 商品ID -->
+
+            <p class="product-detail-id">
+
+                商品ID：
+
+                <span th:text="${product.id}">
+                    1
+                </span>
+
+            </p>
+
+            <!-- 販売状態 -->
+
+            <p class="product-detail-status">
+
+                <span>販売中</span>
+
+            </p>
+
+            <!-- 次節の案内 -->
+
+            <div class="product-detail-next">
+            
+            <div
+    class="cart-success-message"
+    th:if="${cartMessage}"
+    th:text="${cartMessage}"
+    role="status">
+
+    商品をカートに追加しました。
+
+</div>
+
+<div
+    class="cart-error-message"
+    th:if="${cartError}"
+    th:text="${cartError}"
+    role="alert">
+
+    商品を追加できませんでした。
+
+</div>
+
+                <form
+    th:action="@{/customer/cart/add}"
+    method="post"
+    class="cart-add-form">
+
+    <input
+        type="hidden"
+        name="productId"
+        th:value="${product.id}">
+
+    <div class="cart-quantity-group">
+
+        <label for="quantity">
+            数量
+        </label>
+
+        <input
+            type="number"
+            id="quantity"
+            name="quantity"
+            value="1"
+            min="1"
+            max="10"
+            step="1"
+            required>
+
+    </div>
+
+    <button
+        type="submit"
+        class="cart-add-button">
+
+        カートに追加
+
+    </button>
+
+</form>
+
+<section class="cart-current-status">
+
+    <h4>現在のカート</h4>
+
+    <p>
+        商品種類数：
+
+        <strong th:text="${cartItemCount}">
+            0
+        </strong>
+
+        種類
+    </p>
+
+    <p>
+        合計数量：
+
+        <strong th:text="${cartTotalQuantity}">
+            0
+        </strong>
+
+        個
+    </p>
+
+    <p>
+        合計金額：
+
+        <strong th:text="${#numbers.formatDecimal(
+                cartTotalAmount, 1, 'COMMA', 0, 'POINT')}">
+            0
+        </strong>
+
+        円
+    </p>
+
+    <p class="cart-status-notice">
+        カート内容の変更・削除は8.9で実装します。
+    </p>
+
+</section>
+
+            </div>
+
+        </article>
+
+        <!-- 画面遷移 -->
+        
+        <div class="cart-navigation">
+
+    <a th:href="@{/customer/cart}"
+       class="primary-button">
+
+        カートを確認する
+
+    </a>
+
+</div>
+
+        <div class="product-detail-links">
+
+            <a th:href="@{/customer/products}"
+               class="primary-button">
+
+                商品一覧へ戻る
+
+            </a>
+
+            <a th:href="@{/customer/dashboard}"
+               class="primary-button">
+
+                マイページへ戻る
+
+            </a>
+
+        </div>
+
+        <!-- ログアウト -->
+
+        <form th:action="@{/logout}"
+              method="post"
+              class="logout-form">
+
+            <button
+                type="submit"
+                class="primary-button">
+
+                ログアウト
+
+            </button>
+
+        </form>
+
+    </main>
+
+</body>
+
+</html>

@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ja"
+      xmlns:th="<http://www.thymeleaf.org>">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>ショッピングカート | My Café Online</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/cafe.css}"
+          href="/css/cafe.css">
+
+</head>
+
+<body>
+
+    <header class="site-header">
+
+        <h1>My Café Online</h1>
+
+    </header>
+
+    <main class="container">
+
+        <section class="cart-page-header">
+
+            <h2>ショッピングカート</h2>
+
+            <p>
+                カート内の商品を確認・変更できます。
+            </p>
+
+        </section>
+
+        <!-- 操作結果 -->
+
+        <div
+            class="cart-success-message"
+            th:if="${cartMessage}"
+            th:text="${cartMessage}"
+            role="status">
+
+            操作が完了しました。
+
+        </div>
+
+        <div
+            class="cart-error-message"
+            th:if="${cartError}"
+            th:text="${cartError}"
+            role="alert">
+
+            操作できませんでした。
+
+        </div>
+
+        <!-- 空カート -->
+
+        <section
+            class="cart-empty"
+            th:if="${cartEmpty}">
+
+            <h3>カートは空です</h3>
+
+            <p>
+                商品一覧からお好みの商品を選択してください。
+            </p>
+
+            <a th:href="@{/customer/products}"
+               class="primary-button">
+
+                商品一覧を見る
+
+            </a>
+
+        </section>
+
+        <!-- カート商品一覧 -->
+
+        <section
+            class="cart-list-section"
+            th:unless="${cartEmpty}">
+
+            <h3>カート内の商品</h3>
+
+            <div class="table-scroll">
+
+                <table class="cart-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>商品名</th>
+
+                            <th>単価</th>
+
+                            <th>数量</th>
+
+                            <th>小計</th>
+
+                            <th>操作</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr th:each="item : ${cartItems}">
+
+                            <!-- 商品名 -->
+
+                            <td>
+
+                                <strong th:text="${item.productName}">
+                                    商品名
+                                </strong>
+
+                            </td>
+
+                            <!-- 単価 -->
+
+                            <td>
+
+                                <span th:text="${#numbers.formatDecimal(
+                                        item.unitPrice, 1, 'COMMA', 0, 'POINT')}">
+                                    350
+                                </span>
+
+                                円
+
+                            </td>
+
+                            <!-- 数量変更 -->
+
+                            <td>
+
+                                <form
+                                    th:action="@{/customer/cart/update}"
+                                    method="post"
+                                    class="cart-update-form">
+
+                                    <input
+                                        type="hidden"
+                                        name="productId"
+                                        th:value="${item.productId}">
+
+                                    <input
+                                        type="number"
+                                        name="quantity"
+                                        th:value="${item.quantity}"
+                                        min="1"
+                                        max="99"
+                                        step="1"
+                                        required>
+
+                                    <button
+                                        type="submit"
+                                        class="cart-update-button">
+
+                                        変更
+
+                                    </button>
+
+                                </form>
+
+                            </td>
+
+                            <!-- 小計 -->
+
+                            <td>
+
+                                <strong th:text="${#numbers.formatDecimal(
+                                        item.subtotal, 1, 'COMMA', 0, 'POINT')}">
+                                    350
+                                </strong>
+
+                                円
+
+                            </td>
+
+                            <!-- 商品削除 -->
+
+                            <td>
+
+                                <form
+                                    th:action="@{/customer/cart/remove}"
+                                    method="post">
+
+                                    <input
+                                        type="hidden"
+                                        name="productId"
+                                        th:value="${item.productId}">
+
+                                    <button
+                                        type="submit"
+                                        class="cart-remove-button">
+
+                                        削除
+
+                                    </button>
+
+                                </form>
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <!-- カート合計 -->
+
+            <section class="cart-total-section">
+
+                <h3>ご注文予定内容</h3>
+
+                <p>
+                    商品種類数：
+
+                    <strong th:text="${itemCount}">
+                        0
+                    </strong>
+
+                    種類
+                </p>
+
+                <p>
+                    合計数量：
+
+                    <strong th:text="${totalQuantity}">
+                        0
+                    </strong>
+
+                    個
+                </p>
+
+                <p class="cart-grand-total">
+
+                    合計金額：
+
+                    <strong th:text="${#numbers.formatDecimal(
+                            totalAmount, 1, 'COMMA', 0, 'POINT')}">
+                        0
+                    </strong>
+
+                    円
+
+                </p>
+
+                <p class="cart-total-note">
+                    ※注文確定時に商品価格・販売状態を再確認します。
+                </p>
+
+            <div
+			    class="cart-checkout-navigation"
+			    th:unless="${cartEmpty}">
+			
+			    <a th:href="@{/customer/order}"
+			       class="order-confirm-button order-link-button">
+			
+			        注文情報を入力する
+			
+			    </a>
+				
+				</div>
+            </section>
+
+            <!-- 全件クリア -->
+
+            <form
+                th:action="@{/customer/cart/clear}"
+                method="post"
+                class="cart-clear-form">
+
+                <button
+                    type="submit"
+                    class="cart-clear-button">
+
+                    カートを空にする
+
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- 画面遷移 -->
+
+        <div class="cart-page-links">
+
+            <a th:href="@{/customer/products}"
+               class="primary-button">
+
+                買い物を続ける
+
+            </a>
+
+            <a th:href="@{/customer/dashboard}"
+               class="primary-button">
+
+                マイページへ戻る
+
+            </a>
+
+        </div>
+
+        <!-- ログアウト -->
+
+        <form
+            th:action="@{/logout}"
+            method="post"
+            class="logout-form">
+
+            <button
+                type="submit"
+                class="primary-button">
+
+                ログアウト
+
+            </button>
+
+        </form>
+
+    </main>
+
+</body>
+
+</html>

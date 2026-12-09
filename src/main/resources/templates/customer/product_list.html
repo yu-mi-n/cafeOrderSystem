@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ja"
+      xmlns:th="<http://www.thymeleaf.org>">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>商品一覧 | My Café Online</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/cafe.css}"
+          href="/css/cafe.css">
+
+</head>
+
+<body>
+
+    <header class="site-header">
+
+        <h1>My Café Online</h1>
+
+    </header>
+
+    <main class="container">
+
+        <!-- 商品一覧ヘッダー -->
+
+        <section class="customer-product-header">
+
+            <h2>カフェメニュー</h2>
+
+            <p>
+                お好みの商品をお選びください。
+            </p>
+
+        </section>
+
+        <!-- カテゴリ切り替え -->
+
+        <nav class="product-category-nav">
+
+            <a th:href="@{/customer/products}"
+               th:classappend="${selectedCategory == null or (selectedCategory != 'DRINK' and selectedCategory != 'FOOD')} ? ' category-selected' : ''">
+
+                すべて
+
+            </a>
+
+            <a th:href="@{/customer/products(category='DRINK')}"
+               th:classappend="${selectedCategory == 'DRINK'} ? ' category-selected' : ''">
+
+                ドリンク
+
+            </a>
+
+            <a th:href="@{/customer/products(category='FOOD')}"
+               th:classappend="${selectedCategory == 'FOOD'} ? ' category-selected' : ''">
+
+                フード
+
+            </a>
+
+        </nav>
+
+        <!-- 表示条件 -->
+
+        <section class="product-result-summary">
+
+            <p class="selected-category">
+
+                表示カテゴリ：
+
+                <strong th:if="${selectedCategory == 'DRINK'}">
+                    ドリンク
+                </strong>
+
+                <strong th:if="${selectedCategory == 'FOOD'}">
+                    フード
+                </strong>
+
+                <strong th:unless="${selectedCategory == 'DRINK' or selectedCategory == 'FOOD'}">
+                    すべて
+                </strong>
+
+            </p>
+
+            <p>
+
+                表示商品数：
+
+                <strong th:text="${productCount}">
+                    0
+                </strong>
+
+                件
+
+            </p>
+
+        </section>
+
+        <!-- 商品が存在しない場合 -->
+
+        <div
+            class="product-empty"
+            th:if="${#lists.isEmpty(products)}">
+
+            <p>
+                現在、表示できる商品がありません。
+            </p>
+
+        </div>
+
+        <!-- 商品カード -->
+
+        <section class="product-card-section">
+
+            <div class="product-card-grid">
+
+                <article
+                    class="product-card"
+                    th:each="product : ${products}">
+
+                    <img
+					    class="cafe-product-image"
+					    th:if="${product.imagePath != null}"
+					    th:src="@{${product.imagePath}}"
+					    th:alt="${product.name}"
+					    loading="lazy">
+
+                    <div class="product-card-label">
+
+                        <span
+                            class="product-card-category"
+                            th:if="${product.category.name() == 'DRINK'}">
+
+                            ドリンク
+
+                        </span>
+
+                        <span
+                            class="product-card-category"
+                            th:if="${product.category.name() == 'FOOD'}">
+
+                            フード
+
+                        </span>
+
+                    </div>
+
+                    <!-- 商品名 -->
+
+                    <h3 th:text="${product.name}">
+                        商品名
+                    </h3>
+
+                    <!-- 商品説明 -->
+
+                    <p
+                        class="product-card-description"
+                        th:text="${product.description}">
+
+                        商品説明
+
+                    </p>
+
+                    <!-- 商品価格 -->
+
+                    <p class="product-card-price">
+
+                        <strong th:text="${#numbers.formatDecimal(
+                                product.price, 1, 'COMMA', 0, 'POINT')}">
+
+                            350
+
+                        </strong>
+
+                        円
+
+                    </p>
+
+                    <!-- 商品詳細リンク -->
+
+                    <a
+                        th:href="@{/customer/products/{id}(id=${product.id})}"
+                        class="product-detail-button">
+
+                        商品詳細を見る
+
+                    </a>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- 画面遷移 -->
+        
+        <div class="cart-navigation">
+
+    <a th:href="@{/customer/cart}"
+       class="primary-button">
+
+        ショッピングカートを見る
+
+    </a>
+
+</div>
+
+        <div class="customer-product-links">
+
+            <a th:href="@{/customer/dashboard}"
+               class="primary-button">
+
+                マイページへ戻る
+
+            </a>
+
+            <a th:href="@{/}"
+               class="primary-button">
+
+                トップページへ
+
+            </a>
+
+        </div>
+
+        <!-- ログアウト -->
+
+        <form th:action="@{/logout}"
+              method="post"
+              class="logout-form">
+
+            <button
+                type="submit"
+                class="primary-button">
+
+                ログアウト
+
+            </button>
+
+        </form>
+
+    </main>
+
+</body>
+
+</html>

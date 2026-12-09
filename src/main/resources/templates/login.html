@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja"
+      xmlns:th="<http://www.thymeleaf.org>">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>ログイン | My Café Online</title>
+    <link rel="stylesheet" th:href="@{/css/cafe.css}" href="/css/cafe.css">
+</head>
+
+<body>
+    <main class="login-page">
+        <section class="login-panel">
+            <div class="login-content">
+                <h1>My Café Online</h1>
+                <h2>おかえりなさい</h2>
+                <p>
+                    ログインして、
+                    カフェメニューをお楽しみください。
+                </p>
+                
+                <div th:if="${param.error}" class="login-error" role="alert">
+                    ユーザー名またはパスワードを確認してください。
+                </div>
+                
+                <div th:if="${param.logout}" class="login-success" role="status">
+                    ログアウトしました。
+				</div>
+    
+				<form th:action="@{/login}"
+			               method="post">
+			
+			    <!-- ユーザー名入力欄 -->
+			
+				    <div class="login-form-group">
+				        <label for="username">ユーザー名</label>
+				
+				        <input
+				            type="text"
+				            id="username"
+				            name="username"
+				            placeholder="ユーザー名を入力"
+				            maxlength="50"
+				            autocomplete="username"
+				            required
+				        >
+				    </div>
+	
+			    <!-- パスワード入力欄 -->
+			
+			    <div class="login-form-group">
+			        <label for="password">パスワード</label>
+			
+			        <input
+			            type="password"
+			            id="password"
+			            name="password"
+			            placeholder="パスワードを入力"
+			            autocomplete="current-password"
+			            required
+			        >
+			    </div>
+			    
+			    <button type="submit" class="login-button">ログイン</button>
+			
+			</form>
+
+			<p class="login-back">
+                    <a th:href="@{/}">
+                        トップページへ戻る
+                    </a>
+                </p>
+          </div>
+        </section>
+
+        <section class="login-visual">
+            <div class="login-visual-content">
+
+                <h2>
+                    Welcome to Our Café
+                </h2>
+
+                <p>
+                    お気に入りの一杯を、
+                    もっと身近に。
+                </p>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

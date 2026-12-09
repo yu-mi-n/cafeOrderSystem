@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja"
+      xmlns:th="<http://www.thymeleaf.org>">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>注文が見つかりません | My Café Online</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/cafe.css}"
+          href="/css/cafe.css">
+
+</head>
+
+<body>
+
+    <header class="site-header">
+
+        <h1>My Café Online</h1>
+
+    </header>
+
+    <main class="container">
+
+        <section class="admin-order-empty">
+
+            <h2>注文が見つかりません</h2>
+
+            <p th:text="${errorMessage}">
+                指定された注文が見つかりません。
+            </p>
+
+            <a th:href="@{/admin/orders}"
+               class="primary-button">
+
+                注文一覧へ戻る
+
+            </a>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>

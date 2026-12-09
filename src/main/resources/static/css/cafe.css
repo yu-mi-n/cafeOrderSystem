@@ -1,0 +1,3437 @@
+@charset "UTF-8";
+
+/* =====================================
+   共通設定
+===================================== */
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f8f5f0;
+    color: #333333;
+}
+
+/* =====================================
+   ヘッダー
+===================================== */
+
+.site-header {
+    background-color: #6a3b2c;
+    color: white;
+    padding: 24px;
+    text-align: center;
+}
+
+.site-header h1 {
+    margin: 0;
+    font-size: 28px;
+}
+
+/* =====================================
+   メインコンテンツ
+===================================== */
+
+.container {
+    box-sizing: border-box;
+    width: calc(100% - 32px);
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* =====================================
+   見出し
+===================================== */
+
+h2 {
+    color: #6a3b2c;
+}
+
+/* =====================================
+   ボタン
+===================================== */
+
+.primary-button {
+    display: inline-block;
+    padding: 12px 24px;
+    background-color: #6a3b2c;
+    color: white;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+.primary-button:hover {
+    background-color: #4d291f;
+}
+
+/* =====================================
+   8.2 ユーザー管理状況
+===================================== */
+
+.status-section {
+
+    margin-top: 30px;
+
+    margin-bottom: 30px;
+
+    padding: 24px;
+
+    background-color: #f5efe8;
+
+    border-radius: 10px;
+}
+
+.status-section h2 {
+
+    margin-top: 0;
+
+    color: #6a3b2c;
+}
+
+.status-section p {
+
+    font-size: 16px;
+
+    line-height: 1.8;
+}
+
+.status-section strong {
+
+    color: #6a3b2c;
+
+    font-size: 20px;
+}
+
+@media (max-width: 600px) {
+
+    .status-section {
+
+        padding: 16px;
+    }
+}
+
+/* =====================================
+   8.3 ログイン画面
+===================================== */
+
+/* 画面全体 */
+
+.login-page {
+    display: flex;
+    min-height: 100vh;
+    background-color: #f8f5f0;
+}
+
+/* ログインフォーム領域 */
+
+.login-panel {
+    width: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    box-sizing: border-box;
+}
+
+/* フォーム本体 */
+
+.login-content {
+    width: 100%;
+    max-width: 420px;
+    padding: 40px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    box-sizing: border-box;
+}
+
+.login-content h1 {
+    margin-top: 0;
+    color: #6a3b2c;
+    font-size: 30px;
+}
+
+.login-content h2 {
+    margin-top: 24px;
+    color: #333333;
+    font-size: 26px;
+}
+
+.login-content p {
+    color: #666666;
+    line-height: 1.8;
+}
+
+/* 入力欄グループ */
+
+.login-form-group {
+    margin-bottom: 20px;
+}
+
+.login-form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.login-form-group input {
+    width: 100%;
+    padding: 12px;
+    box-sizing: border-box;
+    border: 1px solid #dddddd;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+/* フォーカス時 */
+
+.login-form-group input:focus {
+    outline: 2px solid #6a3b2c;
+    outline-offset: 1px;
+    border-color: #6a3b2c;
+}
+
+/* ログインボタン */
+
+.login-button {
+    width: 100%;
+    margin-top: 10px;
+    padding: 14px;
+    border: none;
+    border-radius: 6px;
+    background-color: #6a3b2c;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.login-button:hover:not(:disabled) {
+    background-color: #4d291f;
+}
+
+.login-button:disabled {
+    background-color: #a58f86;
+    cursor: not-allowed;
+}
+
+/* 補足メッセージ */
+
+.login-notice {
+    margin-top: 20px;
+    font-size: 13px;
+    text-align: center;
+}
+
+.login-back {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.login-back a {
+    color: #6a3b2c;
+    text-decoration: none;
+}
+
+.login-back a:hover {
+    text-decoration: underline;
+}
+
+/* カフェ紹介領域 */
+
+.login-visual {
+    width: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    box-sizing: border-box;
+
+    background-image:
+        linear-gradient(
+            rgba(0, 0, 0, 0.20),
+            rgba(0, 0, 0, 0.40)
+        ),
+        url("/images/login-cafe.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-color: #8b6b58;
+}
+
+/* 画像上の文字 */
+
+.login-visual-content {
+    max-width: 480px;
+    text-align: center;
+    color: #ffffff;
+}
+
+.login-visual-content h2 {
+    color: #ffffff;
+    font-size: 36px;
+}
+
+.login-visual-content p {
+    font-size: 22px;
+    line-height: 1.8;
+}
+
+/* スマートフォン対応 */
+
+@media (max-width: 768px) {
+
+    .login-page {
+        flex-direction: column;
+    }
+
+    .login-panel {
+        width: 100%;
+        padding: 20px;
+    }
+
+    .login-content {
+        padding: 25px;
+    }
+
+    .login-visual {
+        width: 100%;
+        min-height: 260px;
+    }
+
+    .login-visual-content h2 {
+        font-size: 28px;
+    }
+
+    .login-visual-content p {
+        font-size: 18px;
+    }
+}
+
+/* =====================================
+   トップページのログインリンク
+===================================== */
+
+.login-navigation {
+    margin-top: 30px;
+    text-align: center;
+}
+
+/* =====================================
+   8.4 ログイン結果表示
+===================================== */
+
+.login-error {
+
+    margin-bottom: 20px;
+
+    padding: 12px;
+
+    background-color: #fdecea;
+
+    color: #8b1e1e;
+
+    border: 1px solid #e6aaaa;
+
+    border-radius: 6px;
+}
+
+.login-success {
+
+    margin-bottom: 20px;
+
+    padding: 12px;
+
+    background-color: #edf7ed;
+
+    color: #245b2a;
+
+    border: 1px solid #a8d5ad;
+
+    border-radius: 6px;
+}
+
+/* トップページメニュー */
+
+.menu-section {
+
+    margin-top: 30px;
+
+    padding: 20px;
+
+    background-color: #f5efe8;
+
+    border-radius: 8px;
+}
+
+.menu-links {
+
+    display: flex;
+
+    gap: 12px;
+
+    flex-wrap: wrap;
+
+    margin-top: 20px;
+}
+
+.logout-form {
+
+    margin-top: 24px;
+}
+
+/* ボタンの共通調整 */
+
+button.primary-button {
+
+    border: none;
+
+    font-size: 16px;
+
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+
+    .menu-links {
+
+        flex-direction: column;
+    }
+
+    .menu-links .primary-button {
+
+        text-align: center;
+    }
+}
+
+/* =====================================
+   8.5 商品データ確認画面
+===================================== */
+
+/* 商品登録状況 */
+
+.product-summary {
+
+    margin-top: 30px;
+
+    padding: 24px;
+
+    background-color: #f5efe8;
+
+    border-radius: 10px;
+}
+
+.product-summary h3 {
+
+    margin-top: 0;
+
+    color: #6a3b2c;
+}
+
+.product-summary p {
+
+    font-size: 16px;
+
+    line-height: 1.8;
+}
+
+.product-summary strong {
+
+    color: #6a3b2c;
+
+    font-size: 22px;
+}
+
+/* 商品一覧 */
+
+.product-list-section {
+
+    margin-top: 30px;
+}
+
+.product-list-section h3 {
+
+    color: #6a3b2c;
+}
+
+/* 横スクロール対応 */
+
+.table-scroll {
+
+    width: 100%;
+
+    overflow-x: auto;
+}
+
+/* 商品テーブル */
+
+.product-table {
+
+    width: 100%;
+
+    min-width: 650px;
+
+    border-collapse: collapse;
+
+    background-color: #ffffff;
+}
+
+.product-table th {
+
+    padding: 14px;
+
+    background-color: #6a3b2c;
+
+    color: #ffffff;
+
+    text-align: left;
+}
+
+.product-table td {
+
+    padding: 14px;
+
+    border-bottom: 1px solid #dddddd;
+}
+
+.product-table tbody tr:hover {
+
+    background-color: #f8f5f0;
+}
+
+/* 販売中 */
+
+.status-active {
+
+    display: inline-block;
+
+    padding: 5px 10px;
+
+    border-radius: 5px;
+
+    background-color: #e7f5e8;
+
+    color: #245b2a;
+
+    font-size: 13px;
+}
+
+/* 販売停止 */
+
+.status-inactive {
+
+    display: inline-block;
+
+    padding: 5px 10px;
+
+    border-radius: 5px;
+
+    background-color: #f5e5e5;
+
+    color: #8b1e1e;
+
+    font-size: 13px;
+}
+
+/* 管理画面メニュー */
+
+.admin-menu-section {
+
+    margin-top: 30px;
+
+    padding: 24px;
+
+    background-color: #f5efe8;
+
+    border-radius: 10px;
+}
+
+.admin-menu-section h3 {
+
+    margin-top: 0;
+
+    color: #6a3b2c;
+}
+
+/* 商品画面のリンク */
+
+.product-preview-links {
+
+    display: flex;
+
+    gap: 12px;
+
+    flex-wrap: wrap;
+
+    margin-top: 30px;
+}
+
+/* スマートフォン対応 */
+
+@media (max-width: 600px) {
+
+    .product-summary {
+
+        padding: 16px;
+    }
+
+    .admin-menu-section {
+
+        padding: 16px;
+    }
+
+    .product-preview-links {
+
+        flex-direction: column;
+    }
+
+    .product-preview-links .primary-button {
+
+        text-align: center;
+    }
+}
+
+/* =====================================
+   8.6 顧客向け商品一覧
+===================================== */
+
+/* 商品一覧のヘッダー */
+
+.customer-product-header {
+
+    margin-bottom: 30px;
+
+    text-align: center;
+}
+
+.customer-product-header h2 {
+
+    margin-bottom: 12px;
+
+    color: #6a3b2c;
+
+    font-size: 30px;
+}
+
+.customer-product-header p {
+
+    color: #666666;
+
+    line-height: 1.8;
+}
+
+/* カテゴリ切り替え */
+
+.product-category-nav {
+
+    display: flex;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin-bottom: 25px;
+}
+
+.product-category-nav a {
+
+    display: inline-block;
+
+    padding: 12px 24px;
+
+    border: 1px solid #6a3b2c;
+
+    border-radius: 24px;
+
+    background-color: #ffffff;
+
+    color: #6a3b2c;
+
+    text-decoration: none;
+
+    font-weight: bold;
+}
+
+.product-category-nav a:hover {
+
+    background-color: #f5efe8;
+}
+
+.product-category-nav a.category-selected {
+
+    background-color: #6a3b2c;
+
+    color: #ffffff;
+}
+
+/* 表示結果 */
+
+.product-result-summary {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    padding: 16px 20px;
+
+    margin-bottom: 25px;
+
+    border-radius: 8px;
+
+    background-color: #f5efe8;
+}
+
+.product-result-summary p {
+
+    margin: 0;
+
+    line-height: 1.8;
+}
+
+.product-result-summary strong {
+
+    color: #6a3b2c;
+}
+
+/* 商品カード全体 */
+
+.product-card-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(240px, 1fr)
+    );
+
+    gap: 24px;
+}
+
+/* 商品カード */
+
+.product-card {
+
+    display: flex;
+
+    flex-direction: column;
+
+    padding: 24px;
+
+    background-color: #ffffff;
+
+    border: 1px solid #e5ded7;
+
+    border-radius: 12px;
+
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+}
+
+.product-card h3 {
+
+    margin-top: 16px;
+
+    margin-bottom: 12px;
+
+    color: #333333;
+
+    font-size: 21px;
+}
+
+/* カテゴリラベル */
+
+.product-card-label {
+
+    margin-bottom: 5px;
+}
+
+.product-card-category {
+
+    display: inline-block;
+
+    padding: 6px 12px;
+
+    background-color: #f5efe8;
+
+    color: #6a3b2c;
+
+    border-radius: 20px;
+
+    font-size: 13px;
+
+    font-weight: bold;
+}
+
+/* 商品説明 */
+
+.product-card-description {
+
+    margin-top: 0;
+
+    color: #666666;
+
+    line-height: 1.8;
+
+    flex-grow: 1;
+}
+
+/* 価格 */
+
+.product-card-price {
+
+    margin-top: 20px;
+
+    margin-bottom: 8px;
+
+    color: #6a3b2c;
+
+    font-size: 21px;
+
+    font-weight: bold;
+}
+
+.product-card-price strong {
+
+    font-size: 28px;
+}
+
+/* 今後追加する機能の案内 */
+
+.product-card-notice {
+
+    margin-top: 12px;
+
+    padding-top: 12px;
+
+    border-top: 1px solid #eeeeee;
+
+    color: #777777;
+
+    font-size: 12px;
+
+    line-height: 1.7;
+}
+
+/* 商品がない場合 */
+
+.product-empty {
+
+    padding: 35px 20px;
+
+    margin-bottom: 25px;
+
+    background-color: #f5efe8;
+
+    border-radius: 10px;
+
+    text-align: center;
+
+    color: #666666;
+}
+
+/* 画面下部のリンク */
+
+.customer-product-links {
+
+    display: flex;
+
+    gap: 12px;
+
+    flex-wrap: wrap;
+
+    margin-top: 35px;
+}
+
+/* スマートフォン対応 */
+
+@media (max-width: 768px) {
+
+    .customer-product-header h2 {
+
+        font-size: 25px;
+    }
+
+    .product-card-grid {
+
+        grid-template-columns: repeat(
+            auto-fit,
+            minmax(200px, 1fr)
+        );
+    }
+}
+
+@media (max-width: 600px) {
+
+    .product-category-nav {
+
+        gap: 8px;
+    }
+
+    .product-category-nav a {
+
+        padding: 10px 16px;
+
+        font-size: 14px;
+    }
+
+    .product-result-summary {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+    }
+
+    .product-card-grid {
+
+        grid-template-columns: 1fr;
+    }
+
+    .customer-product-links {
+
+        flex-direction: column;
+    }
+
+    .customer-product-links .primary-button {
+
+        text-align: center;
+    }
+}
+
+/* =====================================
+   8.6 顧客ダッシュボード
+===================================== */
+
+.customer-menu-section {
+
+    margin-top: 30px;
+
+    padding: 24px;
+
+    background-color: #f5efe8;
+
+    border-radius: 10px;
+}
+
+.customer-menu-section h3 {
+
+    margin-top: 0;
+
+    color: #6a3b2c;
+}
+
+.customer-menu-section p {
+
+    line-height: 1.8;
+}
+
+@media (max-width: 600px) {
+
+    .customer-menu-section {
+
+        padding: 16px;
+    }
+}
+
+/* =====================================
+   8.7 商品詳細画面
+===================================== */
+
+/* 商品詳細ヘッダー */
+
+.product-detail-header {
+
+    margin-bottom: 30px;
+
+    text-align: center;
+}
+
+.product-detail-header h2 {
+
+    margin-bottom: 12px;
+
+    color: #6a3b2c;
+
+    font-size: 30px;
+}
+
+.product-detail-header p {
+
+    color: #666666;
+
+    line-height: 1.8;
+}
+
+/* 商品詳細カード */
+
+.product-detail-card {
+
+    max-width: 720px;
+
+    margin: 0 auto;
+
+    padding: 36px;
+
+    border: 1px solid #e5ded7;
+
+    border-radius: 14px;
+
+    background-color: #ffffff;
+
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.07);
+}
+
+/* カテゴリ */
+
+.product-detail-category {
+
+    margin-bottom: 20px;
+}
+
+.product-detail-category span {
+
+    display: inline-block;
+
+    padding: 8px 16px;
+
+    background-color: #f5efe8;
+
+    color: #6a3b2c;
+
+    border-radius: 24px;
+
+    font-size: 14px;
+
+    font-weight: bold;
+}
+
+/* 商品名 */
+
+.product-detail-card h3 {
+
+    margin-top: 0;
+
+    margin-bottom: 20px;
+
+    color: #333333;
+
+    font-size: 30px;
+}
+
+/* 商品説明 */
+
+.product-detail-description {
+
+    margin-bottom: 25px;
+
+    color: #666666;
+
+    font-size: 17px;
+
+    line-height: 1.9;
+}
+
+/* 商品価格 */
+
+.product-detail-price {
+
+    margin-top: 25px;
+
+    margin-bottom: 20px;
+
+    color: #6a3b2c;
+
+    font-size: 26px;
+
+    font-weight: bold;
+}
+
+.product-detail-price strong {
+
+    font-size: 38px;
+}
+
+/* 商品ID */
+
+.product-detail-id {
+
+    margin-top: 16px;
+
+    color: #888888;
+
+    font-size: 13px;
+}
+
+/* 販売状態 */
+
+.product-detail-status {
+
+    margin-top: 20px;
+}
+
+.product-detail-status span {
+
+    display: inline-block;
+
+    padding: 8px 14px;
+
+    border-radius: 6px;
+
+    background-color: #e7f5e8;
+
+    color: #245b2a;
+
+    font-size: 14px;
+
+    font-weight: bold;
+}
+
+/* 次節の案内 */
+
+.product-detail-next {
+
+    margin-top: 25px;
+
+    padding: 18px;
+
+    background-color: #f8f5f0;
+
+    border-radius: 8px;
+
+    color: #666666;
+}
+
+.product-detail-next p {
+
+    margin: 0;
+
+    line-height: 1.8;
+}
+
+/* 商品詳細画面のリンク */
+
+.product-detail-links {
+
+    display: flex;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin-top: 30px;
+}
+
+/* 商品一覧の詳細ボタン */
+
+.product-detail-button {
+
+    display: block;
+
+    margin-top: 18px;
+
+    padding: 12px 18px;
+
+    border-radius: 6px;
+
+    background-color: #6a3b2c;
+
+    color: #ffffff;
+
+    text-decoration: none;
+
+    text-align: center;
+
+    font-weight: bold;
+}
+
+.product-detail-button:hover {
+
+    background-color: #4d291f;
+}
+
+/* 商品が見つからない画面 */
+
+.product-not-found {
+
+    max-width: 650px;
+
+    margin: 30px auto;
+
+    padding: 40px;
+
+    border-radius: 12px;
+
+    background-color: #f5efe8;
+
+    text-align: center;
+}
+
+.product-not-found h2 {
+
+    color: #6a3b2c;
+
+    font-size: 27px;
+}
+
+.product-not-found p {
+
+    line-height: 1.9;
+
+    color: #666666;
+}
+
+.product-not-found .primary-button {
+
+    margin-top: 20px;
+}
+
+/* スマートフォン対応 */
+
+@media (max-width: 768px) {
+
+    .product-detail-card {
+
+        padding: 25px;
+    }
+
+    .product-detail-card h3 {
+
+        font-size: 26px;
+    }
+
+    .product-detail-price strong {
+
+        font-size: 32px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .product-detail-header h2 {
+
+        font-size: 25px;
+    }
+
+    .product-detail-card {
+
+        padding: 20px;
+    }
+
+    .product-detail-card h3 {
+
+        font-size: 23px;
+    }
+
+    .product-detail-links {
+
+        flex-direction: column;
+    }
+
+    .product-detail-links .primary-button {
+
+        text-align: center;
+    }
+
+    .product-not-found {
+
+        padding: 24px;
+    }
+}
+
+/* =====================================
+   8.8 カート追加機能
+===================================== */
+
+/* カート追加フォーム */
+
+.cart-add-form {
+
+    margin-top: 30px;
+
+    padding: 24px;
+
+    background-color: #f8f5f0;
+
+    border-radius: 10px;
+}
+
+/* 数量入力 */
+
+.cart-quantity-group {
+
+    margin-bottom: 20px;
+}
+
+.cart-quantity-group label {
+
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #333333;
+
+    font-weight: bold;
+}
+
+.cart-quantity-group input {
+
+    width: 120px;
+
+    max-width: 100%;
+
+    padding: 12px;
+
+    border: 1px solid #cccccc;
+
+    border-radius: 6px;
+
+    font-size: 16px;
+
+    box-sizing: border-box;
+}
+
+.cart-quantity-group input:focus {
+
+    outline: 2px solid #6a3b2c;
+
+    outline-offset: 2px;
+}
+
+/* カート追加ボタン */
+
+.cart-add-button {
+
+    width: 100%;
+
+    padding: 14px 20px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background-color: #6a3b2c;
+
+    color: #ffffff;
+
+    font-size: 17px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+.cart-add-button:hover {
+
+    background-color: #4d291f;
+}
+
+/* 追加成功 */
+
+.cart-success-message {
+
+    margin-top: 24px;
+
+    padding: 16px;
+
+    border: 1px solid #a8d5ad;
+
+    border-radius: 8px;
+
+    background-color: #edf7ed;
+
+    color: #245b2a;
+
+    line-height: 1.8;
+}
+
+/* 追加失敗 */
+
+.cart-error-message {
+
+    margin-top: 24px;
+
+    padding: 16px;
+
+    border: 1px solid #e6aaaa;
+
+    border-radius: 8px;
+
+    background-color: #fdecea;
+
+    color: #8b1e1e;
+
+    line-height: 1.8;
+}
+
+/* カート状況 */
+
+.cart-current-status {
+
+    margin-top: 30px;
+
+    padding: 24px;
+
+    background-color: #f5efe8;
+
+    border-radius: 10px;
+}
+
+.cart-current-status h4 {
+
+    margin-top: 0;
+
+    color: #6a3b2c;
+
+    font-size: 20px;
+}
+
+.cart-current-status p {
+
+    line-height: 1.8;
+}
+
+.cart-current-status strong {
+
+    color: #6a3b2c;
+
+    font-size: 20px;
+}
+
+.cart-status-notice {
+
+    color: #666666;
+
+    font-size: 13px;
+}
+
+/* スマートフォン対応 */
+
+@media (max-width: 600px) {
+
+    .cart-add-form {
+
+        padding: 16px;
+    }
+
+    .cart-current-status {
+
+        padding: 16px;
+    }
+
+    .cart-quantity-group input {
+
+        width: 100%;
+    }
+}
+
+/* =====================================
+   8.9 カート一覧画面
+===================================== */
+
+/* ヘッダー */
+
+.cart-page-header {
+
+    margin-bottom: 30px;
+
+    text-align: center;
+}
+
+.cart-page-header h2 {
+
+    color: #6a3b2c;
+
+    font-size: 30px;
+}
+
+.cart-page-header p {
+
+    color: #666666;
+
+    line-height: 1.8;
+}
+
+/* カート一覧 */
+
+.cart-list-section {
+
+    margin-top: 30px;
+}
+
+.cart-list-section h3 {
+
+    color: #6a3b2c;
+}
+
+/* テーブル */
+
+.cart-table {
+
+    width: 100%;
+
+    min-width: 760px;
+
+    border-collapse: collapse;
+
+    background-color: #ffffff;
+}
+
+.cart-table th {
+
+    padding: 14px;
+
+    background-color: #6a3b2c;
+
+    color: #ffffff;
+
+    text-align: left;
+}
+
+.cart-table td {
+
+    padding: 14px;
+
+    border-bottom: 1px solid #dddddd;
+
+    vertical-align: middle;
+}
+
+.cart-table tbody tr:hover {
+
+    background-color: #f8f5f0;
+}
+
+/* 数量変更 */
+
+.cart-update-form {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+}
+
+.cart-update-form input {
+
+    width: 75px;
+
+    padding: 10px;
+
+    border: 1px solid #cccccc;
+
+    border-radius: 6px;
+
+    font-size: 16px;
+
+    box-sizing: border-box;
+}
+
+.cart-update-button {
+
+    padding: 10px 14px;
+
+    border: none;
+
+    border-radius: 6px;
+
+    background-color: #6a3b2c;
+
+    color: #ffffff;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+.cart-update-button:hover {
+
+    background-color: #4d291f;
+}
+
+/* 商品削除 */
+
+.cart-remove-button {
+
+    padding: 10px 14px;
+
+    border: 1px solid #a34a4a;
+
+    border-radius: 6px;
+
+    background-color: #ffffff;
+
+    color: #a34a4a;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+.cart-remove-button:hover {
+
+    background-color: #fceeee;
+}
+
+/* 合計表示 */
+
+.cart-total-section {
+
+    margin-top: 30px;
+
+    padding: 24px;
+
+    background-color: #f5efe8;
+
+    border-radius: 10px;
+}
+
+.cart-total-section h3 {
+
+    margin-top: 0;
+
+    color: #6a3b2c;
+}
+
+.cart-total-section p {
+
+    line-height: 1.8;
+}
+
+.cart-total-section strong {
+
+    color: #6a3b2c;
+}
+
+.cart-grand-total {
+
+    padding-top: 16px;
+
+    border-top: 1px solid #d6c5b9;
+
+    font-size: 21px;
+}
+
+.cart-grand-total strong {
+
+    font-size: 30px;
+}
+
+.cart-total-note {
+
+    color: #666666;
+
+    font-size: 13px;
+}
+
+/* 全件クリア */
+
+.cart-clear-form {
+
+    margin-top: 24px;
+
+    text-align: right;
+}
+
+.cart-clear-button {
+
+    padding: 13px 20px;
+
+    border: 1px solid #a34a4a;
+
+    border-radius: 6px;
+
+    background-color: #ffffff;
+
+    color: #a34a4a;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+.cart-clear-button:hover {
+
+    background-color: #fceeee;
+}
+
+/* 空カート */
+
+.cart-empty {
+
+    margin-top: 30px;
+
+    padding: 40px 24px;
+
+    border-radius: 12px;
+
+    background-color: #f5efe8;
+
+    text-align: center;
+}
+
+.cart-empty h3 {
+
+    color: #6a3b2c;
+}
+
+.cart-empty p {
+
+    color: #666666;
+
+    line-height: 1.8;
+}
+
+/* 画面遷移 */
+
+.cart-page-links {
+
+    display: flex;
+
+    gap: 12px;
+
+    flex-wrap: wrap;
+
+    margin-top: 30px;
+}
+
+.cart-navigation {
+
+    margin-top: 24px;
+
+    margin-bottom: 24px;
+}
+
+/* スマートフォン対応 */
+
+@media (max-width: 768px) {
+
+    .cart-page-header h2 {
+
+        font-size: 26px;
+    }
+
+    .cart-total-section {
+
+        padding: 20px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .cart-page-links {
+
+        flex-direction: column;
+    }
+
+    .cart-page-links .primary-button {
+
+        text-align: center;
+    }
+
+    .cart-total-section {
+
+        padding: 16px;
+    }
+
+    .cart-empty {
+
+        padding: 28px 16px;
+    }
+}
+
+/* =====================================
+   8.10 商品画像
+===================================== */
+
+/* 商品画像の共通設定 */
+
+.cafe-product-image {
+
+    display: block;
+
+    width: 100%;
+
+    height: 180px;
+
+    object-fit: cover;
+
+    border-radius: 8px;
+
+    background-color: #f5efe8;
+
+    margin-bottom: 16px;
+
+}
+
+
+/* 商品詳細画面 */
+
+.cafe-product-image-detail {
+
+    max-width: 440px;
+
+    height: 300px;
+
+    margin: 0 auto 24px;
+
+}
+
+
+/* 管理者画面 */
+
+.cafe-product-image-admin {
+
+    width: 80px;
+
+    height: 60px;
+
+    margin: 0;
+
+    border-radius: 5px;
+
+}
+
+
+/* スマートフォン表示 */
+
+@media (max-width: 600px) {
+
+    .cafe-product-image-detail {
+
+        height: 220px;
+
+    }
+
+}
+
+/* =====================================
+   8.10 注文入力・確認画面
+===================================== */
+
+/* ページ見出し */
+
+.order-page-header {
+
+    margin-bottom: 30px;
+
+    text-align: center;
+}
+
+.order-page-header h2 {
+
+    color: #6a3b2c;
+
+    font-size: 30px;
+}
+
+.order-page-header p {
+
+    color: #666666;
+
+    line-height: 1.8;
+}
+
+/* 注文内容 */
+
+.order-summary-section,
+.order-confirm-section {
+
+    margin-top: 30px;
+
+    padding: 26px;
+
+    border: 1px solid #e5ded7;
+
+    border-radius: 10px;
+
+    background-color: #ffffff;
+}
+
+.order-summary-section h3,
+.order-confirm-section h3 {
+
+    margin-top: 0;
+
+    color: #6a3b2c;
+}
+
+/* 商品一覧テーブル */
+
+.order-summary-table {
+
+    width: 100%;
+
+    min-width: 560px;
+
+    border-collapse: collapse;
+}
+
+.order-summary-table th {
+
+    padding: 14px;
+
+    background-color: #6a3b2c;
+
+    color: #ffffff;
+
+    text-align: left;
+}
+
+.order-summary-table td {
+
+    padding: 14px;
+
+    border-bottom: 1px solid #dddddd;
+}
+
+/* 合計金額 */
+
+.order-summary-total {
+
+    margin-top: 24px;
+
+    padding-top: 18px;
+
+    border-top: 1px solid #e5ded7;
+
+    text-align: right;
+
+    color: #6a3b2c;
+
+    font-size: 21px;
+}
+
+.order-summary-total strong {
+
+    font-size: 30px;
+}
+
+/* 注文者情報入力フォーム */
+
+.order-form-section {
+
+    margin-top: 30px;
+
+    padding: 30px;
+
+    background-color: #f5efe8;
+
+    border-radius: 10px;
+}
+
+.order-form-section h3 {
+
+    margin-top: 0;
+
+    color: #6a3b2c;
+}
+
+.order-form-group {
+
+    margin-top: 22px;
+}
+
+.order-form-group label {
+
+    display: block;
+
+    margin-bottom: 8px;
+
+    font-weight: bold;
+
+    color: #333333;
+}
+
+.order-form-group input {
+
+    width: 100%;
+
+    padding: 13px;
+
+    border: 1px solid #cfc7c0;
+
+    border-radius: 6px;
+
+    background-color: #ffffff;
+
+    font-size: 16px;
+
+    box-sizing: border-box;
+}
+
+.order-form-group input:focus {
+
+    outline: 2px solid #6a3b2c;
+
+    outline-offset: 2px;
+}
+
+/* 入力エラー */
+
+.order-field-error {
+
+    margin-top: 8px;
+
+    color: #a52626;
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+    line-height: 1.6;
+}
+
+.order-form-hint {
+
+    color: #666666;
+
+    font-size: 13px;
+
+    line-height: 1.6;
+}
+
+/* 確認ボタン */
+
+.order-confirm-button {
+
+    display: block;
+
+    width: 100%;
+
+    margin-top: 28px;
+
+    padding: 15px 20px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background-color: #6a3b2c;
+
+    color: #ffffff;
+
+    font-size: 17px;
+
+    font-weight: bold;
+
+    text-align: center;
+
+    cursor: pointer;
+
+    box-sizing: border-box;
+}
+
+.order-confirm-button:hover {
+
+    background-color: #4d291f;
+}
+
+.order-link-button {
+
+    text-decoration: none;
+}
+
+/* 注文確認画面 */
+
+.order-customer-details {
+
+    display: grid;
+
+    grid-template-columns: 180px 1fr;
+
+    gap: 14px 20px;
+}
+
+.order-customer-details dt {
+
+    font-weight: bold;
+
+    color: #6a3b2c;
+}
+
+.order-customer-details dd {
+
+    margin: 0;
+
+    overflow-wrap: anywhere;
+}
+
+/* 注文確認の合計 */
+
+.order-confirm-total {
+
+    margin-top: 30px;
+
+    padding: 26px;
+
+    border-radius: 10px;
+
+    background-color: #f5efe8;
+}
+
+.order-confirm-total p {
+
+    line-height: 1.8;
+}
+
+/* 確認画面の注意書き */
+
+.order-confirm-notice {
+
+    margin-top: 30px;
+
+    padding: 24px;
+
+    border: 1px solid #e0d1c2;
+
+    border-radius: 10px;
+
+    background-color: #fffaf3;
+}
+
+.order-confirm-notice h3 {
+
+    color: #6a3b2c;
+}
+
+.order-confirm-notice p {
+
+    line-height: 1.8;
+}
+
+/* 画面遷移 */
+
+.order-page-links {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin-top: 30px;
+}
+
+/* カート画面から注文へ */
+
+.cart-checkout-navigation {
+
+    margin-top: 24px;
+}
+
+/* スマートフォン対応 */
+
+@media (max-width: 600px) {
+
+    .order-page-header h2 {
+
+        font-size: 25px;
+    }
+
+    .order-summary-section,
+    .order-confirm-section {
+
+        padding: 16px;
+    }
+
+    .order-form-section {
+
+        padding: 18px;
+    }
+
+    .order-confirm-total {
+
+        padding: 18px;
+    }
+
+    .order-customer-details {
+
+        grid-template-columns: 1fr;
+
+        gap: 6px;
+    }
+
+    .order-customer-details dd {
+
+        margin-bottom: 14px;
+    }
+
+    .order-page-links {
+
+        flex-direction: column;
+    }
+
+    .order-page-links .primary-button {
+
+        text-align: center;
+    }
+
+    .order-summary-total strong {
+
+        font-size: 24px;
+    }
+}
+
+/* =====================================
+   8.13 管理者向け商品管理
+===================================== */
+
+/* ページ見出し */
+
+.admin-product-header {
+
+    margin-bottom: 30px;
+
+    text-align: center;
+}
+
+.admin-product-header h2 {
+
+    color: #6a3b2c;
+
+    font-size: 30px;
+}
+
+.admin-product-header p {
+
+    color: #666666;
+
+    line-height: 1.8;
+}
+
+/* 商品件数 */
+
+.admin-product-summary {
+
+    display: flex;
+
+    gap: 20px;
+
+    flex-wrap: wrap;
+
+    margin-bottom: 25px;
+
+    padding: 20px;
+
+    border-radius: 10px;
+
+    background-color: #f5efe8;
+}
+
+.admin-product-summary p {
+
+    margin: 0;
+
+    color: #555555;
+}
+
+.admin-product-summary strong {
+
+    color: #6a3b2c;
+
+    font-size: 22px;
+}
+
+/* 操作リンク */
+
+.admin-product-actions {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin-top: 25px;
+
+    margin-bottom: 25px;
+}
+
+/* 商品一覧 */
+
+.admin-product-list {
+
+    margin-top: 30px;
+}
+
+.admin-product-list h3 {
+
+    color: #6a3b2c;
+}
+
+.admin-product-table {
+
+    width: 100%;
+
+    min-width: 980px;
+
+    border-collapse: collapse;
+
+    background-color: #ffffff;
+}
+
+.admin-product-table th {
+
+    padding: 13px;
+
+    background-color: #6a3b2c;
+
+    color: #ffffff;
+
+    text-align: left;
+
+    white-space: nowrap;
+}
+
+.admin-product-table td {
+
+    padding: 13px;
+
+    border-bottom: 1px solid #e5ded7;
+
+    vertical-align: middle;
+}
+
+.admin-product-table tbody tr:hover {
+
+    background-color: #f8f5f0;
+}
+
+.admin-product-description {
+
+    min-width: 220px;
+
+    max-width: 350px;
+
+    overflow-wrap: anywhere;
+
+    line-height: 1.7;
+}
+
+/* 販売状態 */
+
+.admin-status-active {
+
+    display: inline-block;
+
+    padding: 7px 12px;
+
+    border-radius: 20px;
+
+    background-color: #e7f5e8;
+
+    color: #245b2a;
+
+    white-space: nowrap;
+
+    font-weight: bold;
+}
+
+.admin-status-inactive {
+
+    display: inline-block;
+
+    padding: 7px 12px;
+
+    border-radius: 20px;
+
+    background-color: #f1e7e7;
+
+    color: #8b1e1e;
+
+    white-space: nowrap;
+
+    font-weight: bold;
+}
+
+/* 編集ボタン */
+
+.admin-edit-button {
+
+    display: inline-block;
+
+    padding: 10px 14px;
+
+    border-radius: 6px;
+
+    background-color: #6a3b2c;
+
+    color: #ffffff;
+
+    text-decoration: none;
+
+    white-space: nowrap;
+}
+
+.admin-edit-button:hover {
+
+    background-color: #4d291f;
+}
+
+/* 販売停止ボタン */
+
+.admin-stop-button {
+
+    padding: 10px 14px;
+
+    border: 1px solid #a34a4a;
+
+    border-radius: 6px;
+
+    background-color: #ffffff;
+
+    color: #a34a4a;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    white-space: nowrap;
+}
+
+.admin-stop-button:hover {
+
+    background-color: #fceeee;
+}
+
+/* 販売再開ボタン */
+
+.admin-resume-button {
+
+    padding: 10px 14px;
+
+    border: 1px solid #527b54;
+
+    border-radius: 6px;
+
+    background-color: #ffffff;
+
+    color: #245b2a;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    white-space: nowrap;
+}
+
+.admin-resume-button:hover {
+
+    background-color: #edf7ed;
+}
+
+/* 商品入力フォーム */
+
+.admin-product-form-section {
+
+    max-width: 760px;
+
+    margin: 30px auto;
+
+    padding: 30px;
+
+    border-radius: 12px;
+
+    background-color: #f5efe8;
+
+    box-sizing: border-box;
+}
+
+.admin-product-form-group {
+
+    margin-bottom: 25px;
+}
+
+.admin-product-form-group label {
+
+    display: block;
+
+    margin-bottom: 9px;
+
+    color: #333333;
+
+    font-weight: bold;
+}
+
+.admin-product-form-group input,
+.admin-product-form-group textarea,
+.admin-product-form-group select {
+
+    width: 100%;
+
+    padding: 13px;
+
+    border: 1px solid #cfc7c0;
+
+    border-radius: 6px;
+
+    background-color: #ffffff;
+
+    font-size: 16px;
+
+    font-family: inherit;
+
+    box-sizing: border-box;
+}
+
+.admin-product-form-group textarea {
+
+    resize: vertical;
+
+    line-height: 1.7;
+}
+
+.admin-product-form-group input:focus,
+.admin-product-form-group textarea:focus,
+.admin-product-form-group select:focus {
+
+    outline: 2px solid #6a3b2c;
+
+    outline-offset: 2px;
+}
+
+/* 入力補足 */
+
+.admin-product-form-note {
+
+    margin-top: 20px;
+
+    padding: 16px;
+
+    border-radius: 8px;
+
+    background-color: #fffaf3;
+
+    color: #666666;
+
+    line-height: 1.8;
+}
+
+/* スマートフォン対応 */
+
+@media (max-width: 768px) {
+
+    .admin-product-header h2 {
+
+        font-size: 26px;
+    }
+
+    .admin-product-form-section {
+
+        padding: 22px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .admin-product-summary {
+
+        flex-direction: column;
+
+        gap: 12px;
+    }
+
+    .admin-product-actions {
+
+        flex-direction: column;
+    }
+
+    .admin-product-actions .primary-button {
+
+        text-align: center;
+    }
+
+    .admin-product-form-section {
+
+        padding: 16px;
+    }
+}
+
+/* =====================================
+   8.11 注文確定・保存結果
+===================================== */
+
+/* 注文確定フォーム */
+
+.order-place-form {
+
+    margin-top: 30px;
+
+    padding: 24px;
+
+    background-color: #f5efe8;
+
+    border-radius: 10px;
+}
+
+/* 注文確定ボタン */
+
+.order-place-form .order-confirm-button {
+
+    margin-top: 0;
+
+    background-color: #6a3b2c;
+}
+
+.order-place-form .order-confirm-button:hover {
+
+    background-color: #4d291f;
+}
+
+/* 保存結果画面 */
+
+.order-confirm-section {
+
+    overflow-wrap: anywhere;
+}
+
+/* スマートフォン対応 */
+
+@media (max-width: 600px) {
+
+    .order-place-form {
+
+        padding: 16px;
+    }
+}
+
+/* =====================================
+   8.13 管理者向け商品管理
+===================================== */
+
+/* ページ見出し */
+
+.admin-product-header {
+
+    margin-bottom: 30px;
+
+    text-align: center;
+}
+
+.admin-product-header h2 {
+
+    color: #6a3b2c;
+
+    font-size: 30px;
+}
+
+.admin-product-header p {
+
+    color: #666666;
+
+    line-height: 1.8;
+}
+
+/* 商品件数 */
+
+.admin-product-summary {
+
+    display: flex;
+
+    gap: 20px;
+
+    flex-wrap: wrap;
+
+    margin-bottom: 25px;
+
+    padding: 20px;
+
+    border-radius: 10px;
+
+    background-color: #f5efe8;
+}
+
+.admin-product-summary p {
+
+    margin: 0;
+
+    color: #555555;
+}
+
+.admin-product-summary strong {
+
+    color: #6a3b2c;
+
+    font-size: 22px;
+}
+
+/* 操作リンク */
+
+.admin-product-actions {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin-top: 25px;
+
+    margin-bottom: 25px;
+}
+
+/* 商品一覧 */
+
+.admin-product-list {
+
+    margin-top: 30px;
+}
+
+.admin-product-list h3 {
+
+    color: #6a3b2c;
+}
+
+.admin-product-table {
+
+    width: 100%;
+
+    min-width: 980px;
+
+    border-collapse: collapse;
+
+    background-color: #ffffff;
+}
+
+.admin-product-table th {
+
+    padding: 13px;
+
+    background-color: #6a3b2c;
+
+    color: #ffffff;
+
+    text-align: left;
+
+    white-space: nowrap;
+}
+
+.admin-product-table td {
+
+    padding: 13px;
+
+    border-bottom: 1px solid #e5ded7;
+
+    vertical-align: middle;
+}
+
+.admin-product-table tbody tr:hover {
+
+    background-color: #f8f5f0;
+}
+
+.admin-product-description {
+
+    min-width: 220px;
+
+    max-width: 350px;
+
+    overflow-wrap: anywhere;
+
+    line-height: 1.7;
+}
+
+/* 販売状態 */
+
+.admin-status-active {
+
+    display: inline-block;
+
+    padding: 7px 12px;
+
+    border-radius: 20px;
+
+    background-color: #e7f5e8;
+
+    color: #245b2a;
+
+    white-space: nowrap;
+
+    font-weight: bold;
+}
+
+.admin-status-inactive {
+
+    display: inline-block;
+
+    padding: 7px 12px;
+
+    border-radius: 20px;
+
+    background-color: #f1e7e7;
+
+    color: #8b1e1e;
+
+    white-space: nowrap;
+
+    font-weight: bold;
+}
+
+/* 編集ボタン */
+
+.admin-edit-button {
+
+    display: inline-block;
+
+    padding: 10px 14px;
+
+    border-radius: 6px;
+
+    background-color: #6a3b2c;
+
+    color: #ffffff;
+
+    text-decoration: none;
+
+    white-space: nowrap;
+}
+
+.admin-edit-button:hover {
+
+    background-color: #4d291f;
+}
+
+/* 販売停止ボタン */
+
+.admin-stop-button {
+
+    padding: 10px 14px;
+
+    border: 1px solid #a34a4a;
+
+    border-radius: 6px;
+
+    background-color: #ffffff;
+
+    color: #a34a4a;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    white-space: nowrap;
+}
+
+.admin-stop-button:hover {
+
+    background-color: #fceeee;
+}
+
+/* 販売再開ボタン */
+
+.admin-resume-button {
+
+    padding: 10px 14px;
+
+    border: 1px solid #527b54;
+
+    border-radius: 6px;
+
+    background-color: #ffffff;
+
+    color: #245b2a;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    white-space: nowrap;
+}
+
+.admin-resume-button:hover {
+
+    background-color: #edf7ed;
+}
+
+/* 商品入力フォーム */
+
+.admin-product-form-section {
+
+    max-width: 760px;
+
+    margin: 30px auto;
+
+    padding: 30px;
+
+    border-radius: 12px;
+
+    background-color: #f5efe8;
+
+    box-sizing: border-box;
+}
+
+.admin-product-form-group {
+
+    margin-bottom: 25px;
+}
+
+.admin-product-form-group label {
+
+    display: block;
+
+    margin-bottom: 9px;
+
+    color: #333333;
+
+    font-weight: bold;
+}
+
+.admin-product-form-group input,
+.admin-product-form-group textarea,
+.admin-product-form-group select {
+
+    width: 100%;
+
+    padding: 13px;
+
+    border: 1px solid #cfc7c0;
+
+    border-radius: 6px;
+
+    background-color: #ffffff;
+
+    font-size: 16px;
+
+    font-family: inherit;
+
+    box-sizing: border-box;
+}
+
+.admin-product-form-group textarea {
+
+    resize: vertical;
+
+    line-height: 1.7;
+}
+
+.admin-product-form-group input:focus,
+.admin-product-form-group textarea:focus,
+.admin-product-form-group select:focus {
+
+    outline: 2px solid #6a3b2c;
+
+    outline-offset: 2px;
+}
+
+/* 入力補足 */
+
+.admin-product-form-note {
+
+    margin-top: 20px;
+
+    padding: 16px;
+
+    border-radius: 8px;
+
+    background-color: #fffaf3;
+
+    color: #666666;
+
+    line-height: 1.8;
+}
+
+/* スマートフォン対応 */
+
+@media (max-width: 768px) {
+
+    .admin-product-header h2 {
+
+        font-size: 26px;
+    }
+
+    .admin-product-form-section {
+
+        padding: 22px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .admin-product-summary {
+
+        flex-direction: column;
+
+        gap: 12px;
+    }
+
+    .admin-product-actions {
+
+        flex-direction: column;
+    }
+
+    .admin-product-actions .primary-button {
+
+        text-align: center;
+    }
+
+    .admin-product-form-section {
+
+        padding: 16px;
+    }
+}
+
+/* =====================================
+   8.14 管理者向け注文管理
+===================================== */
+
+/* 注文管理ヘッダー */
+
+.admin-order-header {
+
+    margin-bottom: 30px;
+
+    text-align: center;
+}
+
+.admin-order-header h2 {
+
+    color: #6a3b2c;
+
+    font-size: 30px;
+}
+
+.admin-order-header p {
+
+    color: #666666;
+
+    line-height: 1.8;
+}
+
+/* 注文件数 */
+
+.admin-order-summary {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 16px;
+
+    flex-wrap: wrap;
+
+    margin-bottom: 30px;
+
+    padding: 20px;
+
+    border-radius: 10px;
+
+    background-color: #f5efe8;
+}
+
+.admin-order-summary p {
+
+    margin: 0;
+
+    color: #555555;
+}
+
+.admin-order-summary strong {
+
+    color: #6a3b2c;
+
+    font-size: 24px;
+}
+
+/* 注文一覧 */
+
+.admin-order-list {
+
+    margin-top: 30px;
+}
+
+.admin-order-list h3 {
+
+    color: #6a3b2c;
+}
+
+.admin-order-table {
+
+    width: 100%;
+
+    min-width: 760px;
+
+    border-collapse: collapse;
+
+    background-color: #ffffff;
+}
+
+.admin-order-table th {
+
+    padding: 14px;
+
+    background-color: #6a3b2c;
+
+    color: #ffffff;
+
+    text-align: left;
+
+    white-space: nowrap;
+}
+
+.admin-order-table td {
+
+    padding: 14px;
+
+    border-bottom: 1px solid #e5ded7;
+
+    vertical-align: middle;
+}
+
+.admin-order-table tbody tr:hover {
+
+    background-color: #f8f5f0;
+}
+
+/* 注文状態 */
+
+.admin-order-status {
+
+    display: inline-block;
+
+    padding: 7px 12px;
+
+    border-radius: 20px;
+
+    background-color: #e7f5e8;
+
+    color: #245b2a;
+
+    font-weight: bold;
+
+    white-space: nowrap;
+}
+
+/* 詳細表示ボタン */
+
+.admin-order-detail-button {
+
+    display: inline-block;
+
+    padding: 10px 15px;
+
+    border-radius: 6px;
+
+    background-color: #6a3b2c;
+
+    color: #ffffff;
+
+    text-decoration: none;
+
+    white-space: nowrap;
+}
+
+.admin-order-detail-button:hover {
+
+    background-color: #4d291f;
+}
+
+/* 注文が存在しない場合 */
+
+.admin-order-empty {
+
+    margin-top: 30px;
+
+    padding: 40px 24px;
+
+    border-radius: 12px;
+
+    background-color: #f5efe8;
+
+    text-align: center;
+}
+
+.admin-order-empty h2,
+.admin-order-empty h3 {
+
+    color: #6a3b2c;
+}
+
+.admin-order-empty p {
+
+    color: #666666;
+
+    line-height: 1.8;
+}
+
+/* ページネーション */
+
+.admin-order-pagination {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 16px;
+
+    margin-top: 32px;
+}
+
+.admin-page-button {
+
+    display: inline-block;
+
+    padding: 10px 18px;
+
+    border: 1px solid #6a3b2c;
+
+    border-radius: 6px;
+
+    color: #6a3b2c;
+
+    background-color: #ffffff;
+
+    text-decoration: none;
+
+    font-weight: bold;
+}
+
+.admin-page-button:hover {
+
+    background-color: #f5efe8;
+}
+
+.admin-page-current {
+
+    font-weight: bold;
+
+    color: #6a3b2c;
+}
+
+/* 注文詳細 */
+
+.admin-order-detail-section {
+
+    margin-top: 30px;
+
+    padding: 26px;
+
+    border: 1px solid #e5ded7;
+
+    border-radius: 10px;
+
+    background-color: #ffffff;
+}
+
+.admin-order-detail-section h3 {
+
+    margin-top: 0;
+
+    color: #6a3b2c;
+}
+
+/* 基本情報 */
+
+.admin-order-info {
+
+    display: grid;
+
+    grid-template-columns: 180px 1fr;
+
+    gap: 16px 20px;
+}
+
+.admin-order-info dt {
+
+    font-weight: bold;
+
+    color: #6a3b2c;
+}
+
+.admin-order-info dd {
+
+    margin: 0;
+
+    overflow-wrap: anywhere;
+}
+
+/* 注文合計 */
+
+.admin-order-total-section {
+
+    margin-top: 30px;
+
+    padding: 26px;
+
+    border-radius: 10px;
+
+    background-color: #f5efe8;
+}
+
+.admin-order-total-section h3 {
+
+    margin-top: 0;
+
+    color: #6a3b2c;
+}
+
+.admin-order-total-section p {
+
+    line-height: 1.8;
+}
+
+.admin-order-total-section strong {
+
+    color: #6a3b2c;
+
+    font-size: 25px;
+}
+
+/* 整合性確認 */
+
+.admin-order-check-section {
+
+    margin-top: 30px;
+}
+
+.admin-order-check-section h3 {
+
+    color: #6a3b2c;
+}
+
+.admin-order-check-success {
+
+    padding: 20px;
+
+    border-radius: 8px;
+
+    background-color: #e7f5e8;
+
+    color: #245b2a;
+
+    line-height: 1.8;
+}
+
+.admin-order-check-error {
+
+    padding: 20px;
+
+    border-radius: 8px;
+
+    background-color: #fceeee;
+
+    color: #a52626;
+
+    line-height: 1.8;
+}
+
+/* 管理者画面遷移 */
+
+.admin-order-navigation {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin-top: 30px;
+}
+
+/* 横スクロール */
+
+.table-scroll {
+
+    width: 100%;
+
+    overflow-x: auto;
+}
+
+/* タブレット対応 */
+
+@media (max-width: 768px) {
+
+    .admin-order-header h2 {
+
+        font-size: 26px;
+    }
+
+    .admin-order-detail-section {
+
+        padding: 20px;
+    }
+}
+
+/* スマートフォン対応 */
+
+@media (max-width: 600px) {
+
+    .admin-order-summary {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+    }
+
+    .admin-order-info {
+
+        grid-template-columns: 1fr;
+
+        gap: 6px;
+    }
+
+    .admin-order-info dd {
+
+        margin-bottom: 14px;
+    }
+
+    .admin-order-detail-section {
+
+        padding: 16px;
+    }
+
+    .admin-order-total-section {
+
+        padding: 18px;
+    }
+
+    .admin-order-navigation {
+
+        flex-direction: column;
+    }
+
+    .admin-order-navigation .primary-button {
+
+        text-align: center;
+    }
+
+    .admin-order-pagination {
+
+        gap: 10px;
+    }
+}
+
+/* =====================================
+   スマートフォン対応
+===================================== */
+
+@media (max-width: 600px) {
+
+    .container {
+        width: calc(100% - 20px);
+        margin: 20px auto;
+        padding: 20px;
+    }
+
+    .site-header h1 {
+        font-size: 22px;
+    }
+
+}

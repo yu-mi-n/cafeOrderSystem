@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ja"
+      xmlns:th="<http://www.thymeleaf.org>">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>注文内容確認 | My Café Online</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/cafe.css}"
+          href="/css/cafe.css">
+
+</head>
+
+<body>
+
+    <header class="site-header">
+
+        <h1>My Café Online</h1>
+
+    </header>
+
+    <main class="container">
+
+        <!-- ページ見出し -->
+
+        <section class="order-page-header">
+
+            <h2>注文内容確認</h2>
+
+            <p>
+                入力内容と商品をご確認ください。
+            </p>
+            
+            <div class="cart-error-message" th:if="${orderError}" th:text="${orderError}" role="alert">注文を処理できませんでした。</div>
+
+        </section>
+
+        <!-- 注文者情報 -->
+
+        <section class="order-confirm-section">
+
+            <h3>注文者情報</h3>
+
+            <dl class="order-customer-details">
+
+                <dt>氏名</dt>
+
+                <dd th:text="${orderForm.customerName}">
+                    山田太郎
+                </dd>
+
+                <dt>メールアドレス</dt>
+
+                <dd th:text="${orderForm.email}">
+                    taro@example.com
+                </dd>
+
+                <dt>電話番号</dt>
+
+                <dd th:text="${orderForm.phoneNumber}">
+                    09012345678
+                </dd>
+
+            </dl>
+
+        </section>
+
+        <!-- 注文商品 -->
+
+        <section class="order-confirm-section">
+
+            <h3>ご注文予定の商品</h3>
+
+            <div class="table-scroll">
+
+                <table class="order-summary-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>商品名</th>
+
+                            <th>単価</th>
+
+                            <th>数量</th>
+
+                            <th>小計</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr th:each="item : ${cartItems}">
+
+                            <td th:text="${item.productName}">
+                                商品名
+                            </td>
+
+                            <td>
+
+                                <span th:text="${#numbers.formatDecimal(
+                                        item.unitPrice, 1, 'COMMA', 0, 'POINT')}">
+                                    350
+                                </span>
+
+                                円
+
+                            </td>
+
+                            <td th:text="${item.quantity}">
+                                1
+                            </td>
+
+                            <td>
+
+                                <strong th:text="${#numbers.formatDecimal(
+                                        item.subtotal, 1, 'COMMA', 0, 'POINT')}">
+                                    350
+                                </strong>
+
+                                円
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- 合計金額 -->
+
+        <section class="order-confirm-total">
+
+            <p>
+                商品種類数：
+
+                <strong th:text="${itemCount}">
+                    0
+                </strong>
+
+                種類
+            </p>
+
+            <p>
+                合計数量：
+
+                <strong th:text="${totalQuantity}">
+                    0
+                </strong>
+
+                個
+            </p>
+
+            <p class="order-summary-total">
+
+                合計金額：
+
+                <strong th:text="${#numbers.formatDecimal(
+                        totalAmount, 1, 'COMMA', 0, 'POINT')}">
+                    0
+                </strong>
+
+                円
+
+            </p>
+            
+            <form th:action="@{/customer/order/place}" method="post" class="order-place-form">
+    <input type="hidden" name="requestToken" th:value="${requestToken}">
+    <button type="submit" class="order-confirm-button">この内容で注文を確定する</button>
+</form>
+
+        </section>
+
+        <!-- 注意事項 -->
+
+        <section class="order-confirm-notice">
+
+            <h3>現在の状態について</h3>
+
+            <p>
+                この画面は注文内容の確認画面です。
+            </p>
+
+            <p>
+                まだ注文は確定していません。
+            </p>
+
+            <p>
+                注文の確定とPostgreSQLへの保存は、
+                次の8.11で実装します。
+            </p>
+
+            <p>
+                カート内の価格は現時点の表示用です。
+                注文確定時には商品情報を再確認します。
+            </p>
+
+        </section>
+
+        <!-- 画面遷移 -->
+
+        <div class="order-page-links">
+
+            <a th:href="@{/customer/order}"
+               class="primary-button">
+
+                注文者情報を修正する
+
+            </a>
+
+            <a th:href="@{/customer/cart}"
+               class="primary-button">
+
+                カートへ戻る
+
+            </a>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>

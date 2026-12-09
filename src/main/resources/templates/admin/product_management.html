@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="<http://www.thymeleaf.org>">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>商品管理 | My Café Online</title>
+    <link rel="stylesheet" th:href="@{/css/cafe.css}" href="/css/cafe.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <h1>My Café Online</h1>
+    </header>
+    <main class="container">
+
+        <!-- 見出し -->
+        <section class="admin-product-header">
+            <h2>商品管理</h2>
+            <p>
+                商品の登録・編集・販売状態を管理します。
+            </p>
+        </section>
+
+        <!-- 操作結果 -->
+        <div class="cart-success-message" th:if="${successMessage}" th:text="${successMessage}" role="status">
+            操作が完了しました。
+        </div>
+
+        <div class="cart-error-message" th:if="${errorMessage}" th:text="${errorMessage}" role="alert">
+            操作できませんでした。
+        </div>
+
+        <!-- 件数 -->
+        <section class="admin-product-summary">
+            <p>
+                登録商品数：
+                <strong th:text="${productCount}">
+                    0
+                </strong>
+                件
+            </p>
+            <p>
+                販売中商品数：
+                <strong th:text="${activeProductCount}">
+                    0
+                </strong>
+                件
+            </p>
+        </section>
+
+        <!-- 商品登録リンク -->
+        <div class="admin-product-actions">
+            <a th:href="@{/admin/products/new}" class="primary-button">
+                新しい商品を登録する
+            </a>
+        </div>
+
+        <!-- 商品一覧 -->
+        <section class="admin-product-list">
+            <h3>登録商品一覧</h3>
+            <div class="product-empty" th:if="${#lists.isEmpty(products)}">
+                <p>
+                    商品が登録されていません。
+                </p>
+            </div>
+            <div class="table-scroll" th:unless="${#lists.isEmpty(products)}">
+                <table class="admin-product-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>商品名</th>
+                            <th>商品説明</th>
+                            <th>価格</th>
+                            <th>カテゴリ</th>
+                            <th>販売状態</th>
+                            <th>編集</th>
+                            <th>販売操作</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="product : ${products}">
+
+                            <!-- 商品ID -->
+                            <td th:text="${product.id}">
+                                1
+                            </td>
+
+                            <!-- 商品名 -->
+                            <td>
+                                <strong th:text="${product.name}">
+                                    商品名
+                                </strong>
+                            </td>
+
+                            <!-- 商品説明 -->
+                            <td class="admin-product-description" th:text="${product.description}">
+                                商品説明
+                            </td>
+
+                            <!-- 商品価格 -->
+                            <td>
+                                <span th:text="${#numbers.formatDecimal(
+                                        product.price,
+                                        1,
+                                        'COMMA',
+                                        0,
+                                        'POINT')}">
+                                    350
+                                </span>
+                                円
+                            </td>
+
+                            <!-- カテゴリ -->
+                            <td>
+                                <span th:if="${product.category.name() == 'DRINK'}">
+                                    ドリンク
+                                </span>
+                                <span th:if="${product.category.name() == 'FOOD'}">
+                                    フード
+                                </span>
+                            </td>
+
+                            <!-- 販売状態 -->
+                            <td>
+                                <span class="admin-status-active" th:if="${product.active}">
+                                    販売中
+                                </span>
+                                <span class="admin-status-inactive" th:unless="${product.active}">
+                                    販売停止
+                                </span>
+                            </td>
+
+                            <!-- 編集 -->
+                            <td>
+                                <a th:href="@{/admin/products/{id}/edit(id=${product.id})}" class="admin-edit-button">
+                                    編集
+                                </a>
+                            </td>
+
+                            <!-- 販売状態変更 -->
+                            <td>
+                                <form th:action="@{/admin/products/{id}/toggle(id=${product.id})}" method="post">
+                                    <button type="submit" class="admin-stop-button" th:if="${product.active}">
+                                        販売停止
+                                    </button>
+                                    <button type="submit" class="admin-resume-button" th:unless="${product.active}">
+                                        販売再開
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 戻るリンク -->
+        <div class="admin-product-actions">
+            <a th:href="@{/admin/dashboard}" class="primary-button">
+                管理者ダッシュボードへ戻る
+            </a>
+            <a th:href="@{/admin/products/preview}" class="primary-button">
+                既存の商品確認画面
+            </a>
+        </div>
+
+        <!-- ログアウト -->
+        <form th:action="@{/logout}" method="post" class="logout-form">
+            <button type="submit" class="primary-button">
+                ログアウト
+            </button>
+        </form>
+    </main>
+</body>
+
+</html>

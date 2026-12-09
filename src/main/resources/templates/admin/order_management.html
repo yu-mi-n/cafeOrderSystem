@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ja"
+      xmlns:th="<http://www.thymeleaf.org>">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>注文管理 | My Café Online</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/cafe.css}"
+          href="/css/cafe.css">
+
+</head>
+
+<body>
+
+    <!-- ヘッダー -->
+
+    <header class="site-header">
+
+        <h1>My Café Online</h1>
+
+    </header>
+
+    <main class="container">
+
+        <!-- ページ見出し -->
+
+        <section class="admin-order-header">
+
+            <h2>注文管理</h2>
+
+            <p>
+                登録済みの注文を確認できます。
+            </p>
+
+        </section>
+
+        <!-- 件数 -->
+
+        <section class="admin-order-summary">
+
+            <p>
+
+                登録済み注文数：
+
+                <strong th:text="${totalElements}">
+                    0
+                </strong>
+
+                件
+
+            </p>
+
+            <p>
+                1ページあたり最大10件を表示します。
+            </p>
+
+        </section>
+
+        <!-- 注文が存在しない場合 -->
+
+        <section
+            class="admin-order-empty"
+            th:if="${#lists.isEmpty(orders)}">
+
+            <h3>注文がありません</h3>
+
+            <p>
+                現在、表示できる注文データがありません。
+            </p>
+
+        </section>
+
+        <!-- 注文一覧 -->
+
+        <section
+            class="admin-order-list"
+            th:unless="${#lists.isEmpty(orders)}">
+
+            <h3>注文一覧</h3>
+
+            <div class="table-scroll">
+
+                <table class="admin-order-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>注文ID</th>
+
+                            <th>注文日時</th>
+
+                            <th>注文者氏名</th>
+
+                            <th>合計金額</th>
+
+                            <th>注文状態</th>
+
+                            <th>操作</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr th:each="order : ${orders}">
+
+                            <!-- 注文ID -->
+
+                            <td>
+
+                                <strong th:text="${order.id}">
+                                    101
+                                </strong>
+
+                            </td>
+
+                            <!-- 注文日時 -->
+
+                            <td th:text="${#temporals.format(
+                                    order.createdAt,
+                                    'yyyy/MM/dd HH:mm:ss')}">
+
+                                2026/10/31 14:30:00
+
+                            </td>
+
+                            <!-- 注文者氏名 -->
+
+                            <td th:text="${order.customerName}">
+
+                                山田太郎
+
+                            </td>
+
+                            <!-- 注文合計 -->
+
+                            <td>
+
+                                <span th:text="${#numbers.formatDecimal(
+                                        order.orderTotal,
+                                        1,
+                                        'COMMA',
+                                        0,
+                                        'POINT')}">
+
+                                    1150
+
+                                </span>
+
+                                円
+
+                            </td>
+
+                            <!-- 注文状態 -->
+
+                            <td>
+
+                                <span class="admin-order-status"
+                                      th:text="${order.status}">
+
+                                    PLACED
+
+                                </span>
+
+                            </td>
+
+                            <!-- 詳細リンク -->
+
+                            <td>
+
+                                <a
+                                    th:href="@{/admin/orders/{id}(id=${order.id})}"
+                                    class="admin-order-detail-button">
+
+                                    詳細を見る
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- ページネーション -->
+
+        <nav
+            class="admin-order-pagination"
+            aria-label="注文一覧ページ"
+            th:if="${totalPages > 1}">
+
+            <!-- 前ページ -->
+
+            <a
+                th:if="${hasPrevious}"
+                th:href="@{/admin/orders(page=${currentPage - 1})}"
+                class="admin-page-button">
+
+                前へ
+
+            </a>
+
+            <!-- 現在ページ -->
+
+            <span class="admin-page-current">
+
+                <strong th:text="${currentPage + 1}">
+                    1
+                </strong>
+
+                /
+
+                <span th:text="${totalPages}">
+                    1
+                </span>
+
+                ページ
+
+            </span>
+
+            <!-- 次ページ -->
+
+            <a
+                th:if="${hasNext}"
+                th:href="@{/admin/orders(page=${currentPage + 1})}"
+                class="admin-page-button">
+
+                次へ
+
+            </a>
+
+        </nav>
+
+        <!-- 管理者メニュー -->
+
+        <div class="admin-order-navigation">
+
+            <a th:href="@{/admin/dashboard}"
+               class="primary-button">
+
+                管理者ダッシュボードへ戻る
+
+            </a>
+
+            <a th:href="@{/admin/products}"
+               class="primary-button">
+
+                商品管理へ移動
+
+            </a>
+
+        </div>
+
+        <!-- ログアウト -->
+
+        <form
+            th:action="@{/logout}"
+            method="post"
+            class="logout-form">
+
+            <button
+                type="submit"
+                class="primary-button">
+
+                ログアウト
+
+            </button>
+
+        </form>
+
+    </main>
+
+</body>
+
+</html>

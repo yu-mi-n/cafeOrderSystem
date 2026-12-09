@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ja"
+      xmlns:th="<http://www.thymeleaf.org>">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>注文者情報入力 | My Café Online</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/cafe.css}"
+          href="/css/cafe.css">
+
+</head>
+
+<body>
+
+    <header class="site-header">
+
+        <h1>My Café Online</h1>
+
+    </header>
+
+    <main class="container">
+
+        <!-- ページ見出し -->
+
+        <section class="order-page-header">
+
+            <h2>注文者情報入力</h2>
+
+            <p>
+                ご注文に必要な情報を入力してください。
+            </p>
+
+        </section>
+
+        <!-- 注文内容 -->
+
+        <section class="order-summary-section">
+
+            <h3>ご注文予定の商品</h3>
+
+            <div class="table-scroll">
+
+                <table class="order-summary-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>商品名</th>
+
+                            <th>単価</th>
+
+                            <th>数量</th>
+
+                            <th>小計</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr th:each="item : ${cartItems}">
+
+                            <td th:text="${item.productName}">
+                                商品名
+                            </td>
+
+                            <td>
+
+                                <span th:text="${#numbers.formatDecimal(
+                                        item.unitPrice, 1, 'COMMA', 0, 'POINT')}">
+                                    350
+                                </span>
+
+                                円
+
+                            </td>
+
+                            <td th:text="${item.quantity}">
+                                1
+                            </td>
+
+                            <td>
+
+                                <span th:text="${#numbers.formatDecimal(
+                                        item.subtotal, 1, 'COMMA', 0, 'POINT')}">
+                                    350
+                                </span>
+
+                                円
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p class="order-summary-total">
+
+                合計金額：
+
+                <strong th:text="${#numbers.formatDecimal(
+                        totalAmount, 1, 'COMMA', 0, 'POINT')}">
+                    0
+                </strong>
+
+                円
+
+            </p>
+
+        </section>
+
+        <!-- 注文者情報フォーム -->
+
+        <section class="order-form-section">
+
+            <h3>注文者情報</h3>
+
+            <p>
+                すべて必須項目です。
+            </p>
+
+            <form
+                th:action="@{/customer/order/confirm}"
+                th:object="${orderForm}"
+                method="post"
+                novalidate>
+
+                <!-- 氏名 -->
+
+                <div class="order-form-group">
+
+                    <label for="customerName">
+                        氏名
+                    </label>
+
+                    <input
+                        type="text"
+                        id="customerName"
+                        th:field="*{customerName}"
+                        maxlength="60"
+                        autocomplete="name"
+                        placeholder="山田太郎">
+
+                    <p
+                        class="order-field-error"
+                        th:if="${#fields.hasErrors('customerName')}"
+                        th:errors="*{customerName}"
+                        role="alert">
+
+                        氏名のエラー
+
+                    </p>
+
+                </div>
+
+                <!-- メールアドレス -->
+
+                <div class="order-form-group">
+
+                    <label for="email">
+                        メールアドレス
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        th:field="*{email}"
+                        maxlength="254"
+                        autocomplete="email"
+                        placeholder="taro@example.com">
+
+                    <p
+                        class="order-field-error"
+                        th:if="${#fields.hasErrors('email')}"
+                        th:errors="*{email}"
+                        role="alert">
+
+                        メールアドレスのエラー
+
+                    </p>
+
+                </div>
+
+                <!-- 電話番号 -->
+
+                <div class="order-form-group">
+
+                    <label for="phoneNumber">
+                        電話番号（ハイフンなし）
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="phoneNumber"
+                        th:field="*{phoneNumber}"
+                        inputmode="numeric"
+                        autocomplete="tel"
+                        placeholder="09012345678">
+
+                    <p class="order-form-hint">
+                        0から始まる10〜11桁の数字で入力してください。
+                    </p>
+
+                    <p
+                        class="order-field-error"
+                        th:if="${#fields.hasErrors('phoneNumber')}"
+                        th:errors="*{phoneNumber}"
+                        role="alert">
+
+                        電話番号のエラー
+
+                    </p>
+
+                </div>
+
+                <!-- 確認画面へ -->
+
+                <button
+                    type="submit"
+                    class="order-confirm-button">
+
+                    注文内容を確認する
+
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- 戻るリンク -->
+
+        <div class="order-page-links">
+
+            <a th:href="@{/customer/cart}"
+               class="primary-button">
+
+                カートへ戻る
+
+            </a>
+
+            <a th:href="@{/customer/products}"
+               class="primary-button">
+
+                買い物を続ける
+
+            </a>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>

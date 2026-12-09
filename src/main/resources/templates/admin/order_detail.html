@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ja"
+      xmlns:th="<http://www.thymeleaf.org>">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>注文詳細 | My Café Online</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/cafe.css}"
+          href="/css/cafe.css">
+
+</head>
+
+<body>
+
+    <!-- ヘッダー -->
+
+    <header class="site-header">
+
+        <h1>My Café Online</h1>
+
+    </header>
+
+    <main class="container">
+
+        <!-- ページ見出し -->
+
+        <section class="admin-order-header">
+
+            <h2>注文詳細</h2>
+
+            <p>
+                保存済み注文の内容を確認します。
+            </p>
+
+        </section>
+
+        <!-- 注文基本情報 -->
+
+        <section class="admin-order-detail-section">
+
+            <h3>注文基本情報</h3>
+
+            <dl class="admin-order-info">
+
+                <dt>注文ID</dt>
+
+                <dd th:text="${order.id}">
+                    101
+                </dd>
+
+                <dt>注文日時</dt>
+
+                <dd th:text="${#temporals.format(
+                        order.createdAt,
+                        'yyyy/MM/dd HH:mm:ss')}">
+
+                    2026/10/31 14:30:00
+
+                </dd>
+
+                <dt>注文状態</dt>
+
+                <dd>
+
+                    <span
+                        class="admin-order-status"
+                        th:text="${order.status}">
+
+                        PLACED
+
+                    </span>
+
+                </dd>
+
+                <dt>ユーザーID</dt>
+
+                <dd th:text="${order.userId}">
+                    1
+                </dd>
+
+            </dl>
+
+        </section>
+
+        <!-- 注文者情報 -->
+
+        <section class="admin-order-detail-section">
+
+            <h3>注文者情報</h3>
+
+            <dl class="admin-order-info">
+
+                <dt>氏名</dt>
+
+                <dd th:text="${order.customerName}">
+                    山田太郎
+                </dd>
+
+                <dt>メールアドレス</dt>
+
+                <dd th:text="${order.email}">
+                    taro@example.com
+                </dd>
+
+                <dt>電話番号</dt>
+
+                <dd th:text="${order.phoneNumber}">
+                    09012345678
+                </dd>
+
+            </dl>
+
+        </section>
+
+        <!-- 注文明細 -->
+
+        <section class="admin-order-detail-section">
+
+            <h3>注文明細</h3>
+
+            <div class="table-scroll">
+
+                <table class="admin-order-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>商品ID</th>
+
+                            <th>商品名</th>
+
+                            <th>注文時単価</th>
+
+                            <th>数量</th>
+
+                            <th>小計</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr th:each="item : ${orderItems}">
+
+                            <!-- 商品ID -->
+
+                            <td th:text="${item.productId}">
+                                1
+                            </td>
+
+                            <!-- 商品名 -->
+
+                            <td th:text="${item.productName}">
+                                ブレンドコーヒー
+                            </td>
+
+                            <!-- 注文時単価 -->
+
+                            <td>
+
+                                <span th:text="${#numbers.formatDecimal(
+                                        item.unitPrice,
+                                        1,
+                                        'COMMA',
+                                        0,
+                                        'POINT')}">
+
+                                    350
+
+                                </span>
+
+                                円
+
+                            </td>
+
+                            <!-- 注文数量 -->
+
+                            <td th:text="${item.quantity}">
+                                2
+                            </td>
+
+                            <!-- 明細小計 -->
+
+                            <td>
+
+                                <strong th:text="${#numbers.formatDecimal(
+                                        item.subtotal,
+                                        1,
+                                        'COMMA',
+                                        0,
+                                        'POINT')}">
+
+                                    700
+
+                                </strong>
+
+                                円
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- 合計金額 -->
+
+        <section class="admin-order-total-section">
+
+            <h3>注文金額</h3>
+
+            <p>
+
+                注文合計：
+
+                <strong th:text="${#numbers.formatDecimal(
+                        order.orderTotal,
+                        1,
+                        'COMMA',
+                        0,
+                        'POINT')}">
+
+                    1150
+
+                </strong>
+
+                円
+
+            </p>
+
+            <p>
+
+                注文明細合計：
+
+                <strong th:text="${#numbers.formatDecimal(
+                        itemsTotal,
+                        1,
+                        'COMMA',
+                        0,
+                        'POINT')}">
+
+                    1150
+
+                </strong>
+
+                円
+
+            </p>
+
+        </section>
+
+        <!-- 整合性確認 -->
+
+        <section class="admin-order-check-section">
+
+            <h3>金額整合性確認</h3>
+
+            <!-- 一致 -->
+
+            <div
+                class="admin-order-check-success"
+                th:if="${totalConsistent}"
+                role="status">
+
+                <strong>
+                    注文合計と注文明細合計が一致しています。
+                </strong>
+
+            </div>
+
+            <!-- 不一致 -->
+
+            <div
+                class="admin-order-check-error"
+                th:unless="${totalConsistent}"
+                role="alert">
+
+                <strong>
+                    注文合計と注文明細合計が一致しません。
+                    管理者による確認が必要です。
+                </strong>
+
+            </div>
+
+        </section>
+
+        <!-- 戻るリンク -->
+
+        <div class="admin-order-navigation">
+
+            <a th:href="@{/admin/orders}"
+               class="primary-button">
+
+                注文一覧へ戻る
+
+            </a>
+
+            <a th:href="@{/admin/dashboard}"
+               class="primary-button">
+
+                管理者ダッシュボードへ戻る
+
+            </a>
+
+        </div>
+
+        <!-- ログアウト -->
+
+        <form
+            th:action="@{/logout}"
+            method="post"
+            class="logout-form">
+
+            <button
+                type="submit"
+                class="primary-button">
+
+                ログアウト
+
+            </button>
+
+        </form>
+
+    </main>
+
+</body>
+
+</html>

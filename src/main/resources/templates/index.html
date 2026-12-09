@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja"
+      xmlns:th="<http://www.thymeleaf.org>">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>My Café Online</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/cafe.css}"
+          href="/css/cafe.css">
+
+</head>
+
+<body>
+
+    <header class="site-header">
+
+        <h1 th:text="${siteName}">
+            My Café Online
+        </h1>
+
+    </header>
+
+    <main class="container">
+
+        <h2>Welcome</h2>
+
+        <p th:text="${message}">
+            ようこそ
+        </p>
+
+        <p>
+            オンラインカフェ注文システムへようこそ。
+        </p>
+
+        <p>
+            これから商品一覧やカート機能を追加していきます。
+        </p>
+
+        <section class="menu-section">
+
+            <h2>メニュー</h2>
+
+            <p>
+                ログイン後に、利用者の権限に対応する画面を開いてください。
+            </p>
+
+            <div class="menu-links">
+
+                <a th:href="@{/login}"
+                   class="primary-button">
+
+                    ログイン画面
+
+                </a>
+
+                <a th:href="@{/customer/dashboard}"
+                   class="primary-button">
+
+                    顧客用マイページ
+
+                </a>
+
+                <a th:href="@{/admin/dashboard}"
+                   class="primary-button">
+
+                    管理者画面
+
+                </a>
+                
+                <a th:href="@{/customer/products}"
+                     class="primary-button">
+                    カフェメニューを見る
+                </a>
+
+            </div>
+
+        </section>
+
+        <form th:action="@{/logout}"
+              method="post"
+              class="logout-form">
+
+            <button
+                type="submit"
+                class="primary-button">
+
+                ログアウト
+
+            </button>
+
+        </form>
+
+    </main>
+
+</body>
+
+</html>
